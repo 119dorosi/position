@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="정기후원 1004 신청서" />
+  <title>정기후원 1004 신청서</title>
+  <style>
+    :root {
+      --primary: #2f80ed;
+      --primary-dark: #1f67c1;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #dbe3ef;
+      --danger: #d92d20;
+      --success: #067647;
+      --shadow: 0 12px 32px rgba(31, 41, 55, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(47,128,237,.10), transparent 20%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(219, 227, 239, 0.8);
+    }
+
+    .hero {
+      padding: 36px 28px 28px;
+      background: linear-gradient(135deg, #2f80ed 0%, #56ccf2 100%);
+      color: #fff;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      opacity: 0.95;
+      font-size: 15px;
+    }
+
+    .content {
+      padding: 28px;
+    }
+
+    .section {
+      margin-bottom: 28px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fbfdff;
+    }
+
+    .section h2 {
+      margin: 0 0 16px;
+      font-size: 18px;
+      color: var(--primary-dark);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label, .legend {
+      font-size: 14px;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .required::after {
+      content: ' *';
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(47,128,237,0.12);
+    }
+
+    .help {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .choice {
+      position: relative;
+    }
+
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all .2s;
+    }
+
+    .choice input:checked + span {
+      color: var(--primary-dark);
+      border-color: rgba(47,128,237,0.55);
+      background: rgba(47,128,237,0.08);
+    }
+
+    .inline-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .agreement-box {
+      margin-top: 8px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.65;
+      max-height: 180px;
+      overflow: auto;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #4aa3ff 100%);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .2s ease, opacity .2s;
+      box-shadow: 0 10px 20px rgba(47,128,237,.22);
+    }
+
+    .submit-btn:hover { transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    .status {
+      display: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .status.show { display: block; }
+    .status.success { background: #ecfdf3; color: var(--success); border: 1px solid #abefc6; }
+    .status.error { background: #fef3f2; color: var(--danger); border: 1px solid #fecdca; }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 14px; }
+      .hero { padding: 28px 20px 22px; }
+      .content { padding: 20px; }
+      .section { padding: 18px; }
+      .grid, .inline-row { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header class="hero">
+        <h1>정기후원 1004 신청서</h1>
+        <p>재능나눔 1004들에게 날개를 달아주세요</p>
+      </header>
+
+      <main class="content">
+        <form id="donationForm" novalidate>
+          <section class="section" aria-labelledby="section-basic">
+            <h2 id="section-basic">기본 정보</h2>
+            <div class="grid">
+              <div class="form-group full">
+                <label class="required" for="name">성명 (법인명)</label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="성명을 입력하세요" required />
+              </div>
+
+              <div class="form-group">
+                <label for="ssnFront">주민번호 앞자리 / 사업자번호 앞자리</label>
+                <input id="ssnFront" name="ssn_front" type="text" inputmode="numeric" maxlength="6" placeholder="YYMMDD" aria-describedby="ssnHelp" />
+                <div id="ssnHelp" class="help">민감정보는 최소 수집을 권장합니다. 실제 운영 시 서버 암호화 저장을 적용하세요.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="required" for="phone">전화번호</label>
+                <input id="phone" name="phone" type="text" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required />
+              </div>
+
+              <div class="form-group full">
+                <label for="address">주소지</label>
+                <input id="address" name="address" type="text" autocomplete="street-address" placeholder="주소를 입력하세요" />
+              </div>
+
+              <div class="form-group full">
+                <label for="email">이메일</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="example@mail.com" />
+              </div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="section-donation">
+            <h2 id="section-donation">후원 상세</h2>
+
+            <div class="form-group">
+              <span class="legend required">후원 구분</span>
+              <div class="choice-group" role="radiogroup" aria-label="후원 구분">
+                <label class="choice">
+                  <input type="radio" name="donation_type" value="정기(매월)" checked />
+                  <span>정기(매월)</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="donation_type" value="일시" />
+                  <span>일시</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="legend required">후원 금액</span>
+              <div class="choice-group" role="radiogroup" aria-label="후원 금액">
+                <label class="choice">
+                  <input type="radio" name="amount_type" value="10000" checked />
+                  <span>1만원</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="amount_type" value="30000" />
+                  <span>3만원</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="amount_type" value="50000" />
+                  <span>5만원</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="amount_type" value="other" />
+                  <span>직접 입력</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group" id="customAmountWrap" hidden>
+              <label class="required" for="customAmount">직접 입력 금액</label>
+              <input id="customAmount" name="custom_amount" type="number" min="1000" step="1000" placeholder="예: 20000" />
+              <div class="help">1,000원 단위 입력을 권장합니다.</div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="section-bank">
+            <h2 id="section-bank">은행 정보 (자동이체)</h2>
+            <div class="grid">
+              <div class="form-group">
+                <label for="bankName">은행명</label>
+                <input id="bankName" name="bank_name" type="text" placeholder="예: 국민은행" autocomplete="organization" />
+              </div>
+
+              <div class="form-group">
+                <label for="accountHolder">예금주명</label>
+                <input id="accountHolder" name="account_holder" type="text" placeholder="예금주 성명" />
+              </div>
+
+              <div class="form-group full">
+                <label for="accountNumber">계좌번호</label>
+                <input id="accountNumber" name="account_number" type="text" inputmode="numeric" placeholder="- 없이 숫자만 입력" />
+              </div>
+
+              <div class="form-group full">
+                <span class="legend">이체 희망일</span>
+                <div class="choice-group" role="radiogroup" aria-label="이체 희망일">
+                  <label class="choice">
+                    <input type="radio" name="pay_day" value="5" checked />
+                    <span>5일</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="pay_day" value="15" />
+                    <span>15일</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="pay_day" value="25" />
+                    <span>25일</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="section-agreement">
+            <h2 id="section-agreement">개인정보 수집 및 활용 동의</h2>
+            <div class="agreement-box">
+              본인은 후원 신청 및 CMS 자동이체 처리, 기부자 관리, 후원 관련 안내를 위한 목적으로 개인정보를 수집 및 이용하는 것에 동의합니다.<br /><br />
+              수집 항목: 성명, 연락처, 주소, 이메일, 후원 정보, 자동이체 정보<br />
+              보유 기간: 관련 법령 및 내부 정책에 따른 보관 기간까지<br />
+              ※ 자동이체 및 주민등록 관련 정보는 전송 구간 암호화(HTTPS)와 서버 측 안전한 저장 조치가 반드시 필요합니다.
+            </div>
+
+            <label class="checkbox-row" for="agree">
+              <input id="agree" name="agree" type="checkbox" required />
+              <span><strong>개인정보 수집 및 활용에 동의합니다.</strong></span>
+            </label>
+          </section>
+
+          <div class="actions">
+            <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+            <button type="submit" id="submitBtn" class="submit-btn">후원 신청하기</button>
+            <div class="help">배포 전 <strong>window.DONATION_CONFIG.SUBMIT_URL</strong> 또는 <strong>data-endpoint</strong> 값에 실제 접수 API 주소를 연결하세요.</div>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.DONATION_CONFIG = window.DONATION_CONFIG || {
+      SUBMIT_URL: ''
+    };
+
+    const form = document.getElementById('donationForm');
+    const statusBox = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+    const amountRadios = document.querySelectorAll('input[name="amount_type"]');
+    const customAmountWrap = document.getElementById('customAmountWrap');
+    const customAmount = document.getElementById('customAmount');
+    const phoneInput = document.getElementById('phone');
+    const ssnFrontInput = document.getElementById('ssnFront');
+    const accountNumberInput = document.getElementById('accountNumber');
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = `status show ${type}`;
+    }
+
+    function clearStatus() {
+      statusBox.textContent = '';
+      statusBox.className = 'status';
+    }
+
+    function toggleCustomAmount() {
+      const selected = document.querySelector('input[name="amount_type"]:checked')?.value;
+      const isOther = selected === 'other';
+      customAmountWrap.hidden = !isOther;
+      customAmount.required = isOther;
+      if (!isOther) customAmount.value = '';
+    }
+
+    function formatPhone(value) {
+      const numbers = value.replace(/\D/g, '').slice(0, 11);
+      if (numbers.length < 4) return numbers;
+      if (numbers.length < 8) return `${numbers.slice(0, 3)}-${numbers.slice(3)}`;
+      return `${numbers.slice(0, 3)}-${numbers.slice(3, 7)}-${numbers.slice(7)}`;
+    }
+
+    function onlyNumbers(value, maxLength) {
+      return value.replace(/\D/g, '').slice(0, maxLength);
+    }
+
+    async function handleSubmit(event) {
+      event.preventDefault();
+      clearStatus();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        showStatus('필수 항목을 확인해 주세요.', 'error');
+        return;
+      }
+
+      const amountType = document.querySelector('input[name="amount_type"]:checked')?.value;
+      const finalAmount = amountType === 'other' ? Number(customAmount.value || 0) : Number(amountType || 0);
+
+      if (!finalAmount || finalAmount < 1000) {
+        showStatus('후원 금액을 올바르게 입력해 주세요.', 'error');
+        customAmount.focus();
+        return;
+      }
+
+      const payload = {
+        name: form.name.value.trim(),
+        ssn_front: form.ssn_front.value.trim(),
+        phone: form.phone.value.trim(),
+        address: form.address.value.trim(),
+        email: form.email.value.trim(),
+        donation_type: document.querySelector('input[name="donation_type"]:checked')?.value || '',
+        amount: finalAmount,
+        bank_name: form.bank_name.value.trim(),
+        account_holder: form.account_holder.value.trim(),
+        account_number: form.account_number.value.trim(),
+        pay_day: document.querySelector('input[name="pay_day"]:checked')?.value || '',
+        agreed: form.agree.checked,
+        submitted_at: new Date().toISOString()
+      };
+
+      const endpoint = form.dataset.endpoint || window.DONATION_CONFIG.SUBMIT_URL;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '제출 중...';
+
+      try {
+        if (endpoint) {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error('신청 접수에 실패했습니다.');
+          }
+        }
+
+        showStatus('신청이 정상적으로 완료되었습니다. 감사합니다!', 'success');
+        form.reset();
+        toggleCustomAmount();
+      } catch (error) {
+        showStatus(error.message || '제출 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '후원 신청하기';
+      }
+    }
+
+    amountRadios.forEach((radio) => radio.addEventListener('change', toggleCustomAmount));
+    phoneInput.addEventListener('input', (e) => { e.target.value = formatPhone(e.target.value); });
+    ssnFrontInput.addEventListener('input', (e) => { e.target.value = onlyNumbers(e.target.value, 6); });
+    accountNumberInput.addEventListener('input', (e) => { e.target.value = onlyNumbers(e.target.value, 20); });
+    form.addEventListener('submit', handleSubmit);
+
+    toggleCustomAmount();
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
